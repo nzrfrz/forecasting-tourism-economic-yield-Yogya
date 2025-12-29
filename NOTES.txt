@@ -1,0 +1,68 @@
+# File explanation
+-- "modelling.ipynb": modelling raw data, tanpa FE dan additional feature
+-- "modelling-fe.ipynb": modelling dengan FE, menghasilkan tambahan fitur "month_sin" & "month_cos"
+-- "modelling-svr-v2.ipynb": modelling dengan tambahan national holiday score
+
+# Evaluasi Training RAW data
+MAE  : 414,468,189,567.43
+RMSE : 745,560,648,661.83
+R²   : -0.9953
+
+# Feature Engineering
+Month feature, menggunakan cyclical encoding, month_sin, dan month_cos
+-- alasan: mengajarkan ke model bahwa nanti ada pola musiman berulang
+“Feature engineering dilakukan dengan menambahkan representasi siklikal bulan untuk menangkap pola musiman pada data pariwisata. Penambahan fitur ini bertujuan meningkatkan kemampuan model dalam memprediksi lonjakan ekonomi pada periode tertentu.”
+
+-- penjelasan rumus
+== Bayangkan bulan disusun melingkar, seperti jam:
+>> Januari dan Desember sebelahan
+>> Februari dekat dengan Januari
+>> Juni berlawanan dengan Desember
+👉 Kita ingin memetakan bulan ke posisi di lingkaran
+
+== Lingkaran dalam matematika direpresentasikan dengan:
+>> sudut (θ) dalam radian
+>> 1 lingkaran penuh = 2π radian
+Karena: 12 bulan = 1 putaran penuh
+rumus lihat di "explanation/sudut-bulan-ke-m.png"
+di mana: m = nomor bulan (1–12)
+
+== Rumus Cyclical Encoding
+>> Month–Sin: lihat di "explanation/month-sin.png"
+>> Month–Cos: lihat di "explanation/month-cos.png"
+
+== Kenapa Harus Sin dan Cos?
+Karena: Satu nilai tidak cukup menentukan posisi di lingkaran
+Contoh:
+>> sin(30°) = sin(150°) → ambigu
+>> tapi (sin, cos) → unik
+👉 (sin θ, cos θ) = koordinat titik di lingkaran
+
+== Apa Dampaknya ke Model?
+>> Tanpa cyclical encoding
+Model berpikir: “Desember jauh dari Januari”
+>> Dengan cyclical encoding
+Model berpikir: “Desember dan Januari mirip secara musiman”
+👉 Ini penting untuk pola musiman
+
+“Cyclical encoding digunakan untuk merepresentasikan variabel waktu yang bersifat periodik. Bulan dipetakan ke koordinat sinus dan cosinus sehingga bulan yang berdekatan secara kalender juga berdekatan dalam ruang fitur.”
+
+== Hasil evaluasi FE
+MAE  : 553,445,553,892.95
+RMSE : 800,022,977,103.40
+R²   : -1.2975
+== Interpretasi manusia:
+>> MAE naik → kesalahan rata-rata makin besar
+>> RMSE naik → kesalahan besar (outlier) makin sering
+>> R² makin negatif → model FE lebih buruk dari baseline rata-rata
+
+penjelasan
+https://chatgpt.com/s/t_695235830b5081918cc1cc3980b914d7
+
+
+# TAMBAHAN Feature Baru national_holiday_score
+== penjelasan evaluasi
+https://chatgpt.com/s/t_695236f88ff08191b3c22ac283592c8c
+
+== penjelasan perhitungan national_holiday_weight dan aggregation national_holiday_score
+https://chatgpt.com/s/t_695238047a908191842560e972baef2d
