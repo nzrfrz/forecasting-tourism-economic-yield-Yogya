@@ -1,3 +1,40 @@
+### Last Scenario GA (Genetic Algorithm)
+-- penjelasan GA setting & Evaluate Individual
+https://chatgpt.com/s/t_695b3a0802fc8191908c61821af243f7
+-- results one time run GA
+gen	nevals
+0  	20    
+1  	10    
+2  	16    
+3  	17    
+4  	14    
+5  	18    
+6  	16    
+7  	19    
+8  	15    
+9  	19    
+10 	14    
+11 	16    
+12 	16    
+13 	15    
+14 	15    
+15 	14    
+=== BEST SVR + GA HYPERPARAMETERS ===
+C       = 160.8008
+epsilon = 0.0000
+gamma   = 0.007019
+-- penjelasan hasil GA run onetime
+https://chatgpt.com/s/t_695b3bb61bd0819196216a691c136900
+-- Evaluation results for SVR + GA
+=== SVR + GA EVALUATION ===
+MAE  : 88,025,272,315.73
+RMSE : 133,682,978,059.20
+R²   : 0.9358
+-- penjelasan perbandingan dengan tanpa GA
+https://chatgpt.com/s/t_695b9556f02c8191b194602c86b3bfc7
+
+
+
 # File explanation
 -- "modelling.ipynb": modelling raw data, tanpa FE dan additional feature
 -- "modelling-fe.ipynb": modelling dengan FE, menghasilkan tambahan fitur "month_sin" & "month_cos"
