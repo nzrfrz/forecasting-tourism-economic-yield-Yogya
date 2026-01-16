@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tourism Revenue Forecast</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .card {
+
+    }
+
+    .input-wrapper {
+      display: flex;
+      padding-top: 16px;
+      flex-direction: column;
+    }
+
+    input {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 12px;
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* 
+    .card {
+      background: #ffffff;
+      padding: 24px 28px;
+      width: 380px;
+      border-radius: 10px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    }
+
+    h2 {
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    label {
+      font-weight: 600;
+      margin-top: 12px;
+      display: block;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 12px;
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1e40af;
+    }
+
+    .result {
+      margin-top: 20px;
+      padding: 12px;
+      background: #f0f9ff;
+      border-radius: 6px;
+      text-align: center;
+      font-weight: bold;
+      display: none;
+    } */
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h2>Forecast Pendapatan Pariwisata</h2>
+
+    <div class="input-wrapper">
+      <label for="wisnus">Wisatawan Nusantara</label>
+      <input type="number" id="wisnus" placeholder="contoh: 800000" />
+    </div>
+
+    <div class="input-wrapper">
+      <label for="wisman">Wisatawan Mancanegara</label>
+      <input type="number" id="wisman" placeholder="contoh: 50000" />
+    </div>
+
+    <div class="input-wrapper">
+      <label for="spending">Rata-rata Pengeluaran (Rp)</label>
+      <input type="number" id="spending" placeholder="contoh: 2200000" />
+    </div>
+
+    <button onclick="forecast()">Forecast</button>
+
+    <div class="result" id="resultBox"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
